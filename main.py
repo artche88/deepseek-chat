@@ -38,7 +38,7 @@ class ChatRoom:
     def __init__(self):
         self.messages: List[Dict] = []
         self.active_connections: List[WebSocket] = []
-        self.chat_file = "chat_history.json"
+        self.chat_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chat_history.json")
         self.load_chat_history()
     
     async def connect(self, websocket: WebSocket):
